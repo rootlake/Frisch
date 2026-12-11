@@ -292,7 +292,7 @@ summary { cursor: pointer; color: var(--navy); font-size: 14px; font-weight: 600
 
 const DEPTS = ["Math", "Science", "English", "History"];
 const $ = (sel) => document.querySelector(sel);
-const $ = (sel) => [...document.querySelectorAll(sel)];
+const $$ = (sel) => [...document.querySelectorAll(sel)];
 
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -392,8 +392,8 @@ function renderLogos(config) {
 
 function fillConfig(config) {
   renderLogos(config);
-  $("[data-config]").forEach((el) => (el.textContent = config[el.dataset.config] ?? ""));
-  $("[data-contacts]").forEach((el) => {
+  $$("[data-config]").forEach((el) => (el.textContent = config[el.dataset.config] ?? ""));
+  $$("[data-contacts]").forEach((el) => {
     el.innerHTML = config.contacts.map((c) => `${esc(c.name)}: <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`).join("<br>");
   });
   const propose = $("#propose");
@@ -428,7 +428,7 @@ function setupCopy() {
 
 // Hash links don't scroll inside the Apps Script iframe, so scroll by hand.
 function setupScrollLinks() {
-  $("[data-scroll]").forEach((el) =>
+  $$("[data-scroll]").forEach((el) =>
     el.addEventListener("click", () => $(el.dataset.scroll).scrollIntoView({ behavior: "smooth" }))
   );
 }
